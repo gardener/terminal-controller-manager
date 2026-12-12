@@ -17,7 +17,7 @@ on:
 
 jobs:
   prepare:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
     with:
       mode: ${{ inputs.mode }}
     permissions:
@@ -33,7 +33,7 @@ jobs:
       id-token: write
     secrets:
       dockerhub-auth-token: ${{ secrets.dockerhub-auth-token }}
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
     strategy:
       matrix:
         args:
@@ -86,17 +86,17 @@ jobs:
           task: ["check-generate", "lint", "go-test"]
       steps:
         - name: Trusted Checkout
-          uses: gardener/cc-utils/.github/actions/trusted-checkout@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+          uses: gardener/cc-utils/.github/actions/trusted-checkout@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
 
         - name: Set up Go
-          uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7.0.0
+          uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
           with:
             go-version-file: 'go.mod'
             cache: ${{ inputs.mode != 'release' }}  # disable cache for release builds
 
         - name: Setup Git Identity
           if: matrix.task == 'check-generate'
-          uses: gardener/cc-utils/.github/actions/setup-git-identity@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+          uses: gardener/cc-utils/.github/actions/setup-git-identity@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
 
         - name: Run ${{ matrix.task }}
           shell: bash
@@ -107,7 +107,7 @@ jobs:
             tar czf /tmp/blobs.d/logs.tar.gz -C/tmp/blobs.d logs.txt
         - name: add-reports-to-component-descriptor
           if: ${{ matrix.task == 'go-test' }}
-          uses: gardener/cc-utils/.github/actions/export-ocm-fragments@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+          uses: gardener/cc-utils/.github/actions/export-ocm-fragments@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
           with:
             blobs-directory: /tmp/blobs.d
             ocm-resources: |
@@ -122,7 +122,7 @@ jobs:
                     - test
 
   verify-sast:
-    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@00522ef3e8504bc7be46394a239a390f112336f6 # 1.2883.0
+    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
     permissions:
       contents: read
     with:
