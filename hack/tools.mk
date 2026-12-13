@@ -16,7 +16,7 @@ SETUP_ENVTEST              := $(TOOLS_BIN_DIR)/setup-envtest
 # renovate: datasource=github-releases depName=securego/gosec
 GOSEC_VERSION ?= v2.30.0
 # renovate: datasource=github-releases depName=golangci/golangci-lint
-GOLANGCI_LINT_VERSION ?= v2.15.0
+GOLANGCI_LINT_VERSION ?= v2.16.0
 
 # tool versions from go.mod
 CONTROLLER_GEN_VERSION ?= $(call version_gomod,sigs.k8s.io/controller-tools)
